@@ -1,0 +1,151 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>how x-brained are you?</title><link rel=icon href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAAAAACT4cgpAAABVklEQVQoz02RUcpcIQyFs7Yy+NRVlEuQoTCbKBcRYTZRLhIEdzGIBLKdHwnkjzN9qA+in1HPOYE48RVuwdTMFj0NMPxq4UdgcaDDDAIejwuLbmBkCnjgzy/s9hmzQeOaz/M/0IX5hXf5ByY81FYNsXyAVoi0AoY4PiWa/dvzecWjOWB2JXBD7Bj/+qtKtThIGO9nfHXfk0wSkIQ1UYou84icB7TXVlWTSP2DjxqBFZ9mbYgvcskCOk8vV3Mw6mQCG4h5K5imTSuCrIi/N3gHUip0PdMGNH0alKDbGPsKbTcjRSiieomxbTNXJsiLZfUt00FmBlKRfeTO3CsRtHe6eO5EvnJk4PaOgarrvVI2WEu2cyL3m90jqO3/2N3Z4KsYsOz0dHpLCl/d4C7qt7WIVa7eDrh1qztPczHXBhj1rdoSzxPFe3s+ZZese/uAA2NfuRllnujgGwKvgWUJkPfGAAAAAElFTkSuQmCC"><body><script>w=a=>{for(let n=a.length;n;){let k=Math.random()*n--|0;
+[a[n],a[k]]=[a[k],a[n]]}
+return a}
+K=n=>w([...Array(n).keys()])
+y=()=>{M.className=''
+H.hidden=!0
+O=K(11)
+Y=K(10)
+tt=[...K(4),4,5,6]
+pp=K(10)
+U=K(15).slice(0,10).map(x=>[x,K(15),Math.random()*12])
+E=w(L.split(' ')).map(x=>[x,K(4),K(3)])
+_=[]
+u(i=0)}
+X=(s,k)=>{let x=0,y=0,z=0,a=[[0,0,0]],l=0,r=0,t=0,b=0,{min,max}=Math
+for(let v of s.slice(15)){v=(+s[3*k+v%3]+(v>2?3:0))%6
+x+=[10,-10,0,-10,10,0][v]
+y+=[6,6,-12,-6,-6,12][v]
+z+=v<3?1:-1
+a.push([z,x,y])
+l=min(l,x)
+r=max(r,x)
+t=min(t,y)
+b=max(b,y)}
+return'<svg viewBox="'+[(l+r)/2-56,(t+b)/2-54,112,108]+'">'+a.sort((a,b)=>a[0]-b[0]).map(([d,x,y])=>'<use href="#c" x="'+x+'" y="'+y+'"/>').join('')+'</svg>'}
+u=(j,H)=>{clearTimeout(T)
+D.hidden=F.hidden=!(R.hidden=j<50)
+scrollTo(0,0)
+if(j==50){let c=0,w=0,l=0,e=0,a=0,h=0,b=0
+O.map((v,k)=>c+=[94,74,73,64,63,62,-48,-39,38,32,-58.7][v]/58.7*(1-2*_[k][0]/3))
+for(let k of _[11])w+=([-39,-39,-37,-37,-36,51,50,48,46,45][k]||0)/(k<5?37.6:48)
+for(let k of _[12])l+=(zz[k]||0)*(zz[k]>0?122:150)
+l/=1500
+let ff=k=>[1,1/3,0,-1/3,-1][_[k][0]]
+tt.map((v,k)=>e+=ff(k+13)*(v==0?1:v<3?-1:-.5))
+pp.map((v,k)=>b+=ff(k+20)*pg[v]/24.3)
+U.map(([v],k)=>a+=_[k+30][0]==v)
+E.map((v,k)=>_[k+40].map(v=>h+=v<2))
+let s=(5-a)*1.5+(15-h)*(h<15?.5:1.5)
+f=Math.max(0,Math.min(100,Math.round(50+c+w+l+e+b+s+1e-8)))
+V([c/11,w/5,l/12.2,e/5,b/10,s/15])
+I.focus()
+return}
+let aa=j>=30&&!(j%10||H)
+C.textContent=aa?'':'QUESTION '+(j+1)+' OF 50'
+let a=_[j]??=[],m=j>10&&j<13,p=j<30&&!m,t=j<40,r=!t,d,g,n=r?16:5
+Z.hidden=!j
+Z.firstChild.hidden=Z.firstChild.disabled=j>=30
+N.hidden=p
+N.onclick=()=>u(++i)
+A.className=p?'a':m?'l':t?'t':'r'
+Q.innerHTML=aa?'Solved example':j<11?q.map((s,k)=>'<span '+(k==O[j]?'':'inert')+'>'+s+'</span>').join(''):m?j==11?'Which of these words do you know?':'What are you into?':j<20?'Is it ethical to '+ee[tt[j-13]]+'?':p?pq[pp[j-20]]:t?'Which line has the same tilt?':'<span>Pick <em>two</em> rotated copies.</span>'
+Q.focus()
+let J=x=>[...A.querySelectorAll(x)]
+if(m){N.textContent='Next'
+let e=j==11?ww:bb
+d=(j==11?Y:[...e.keys()]).concat(-1)
+A.innerHTML=d.map(k=>(k==12||k==21?'<hr>':'')+'<label><input type=checkbox '+(a.includes(k)?'checked':'')+'>'+(e[k]||'None of these')+'</label>').join('')
+let b=J('input')
+b.map((v,k)=>v.onchange=()=>{if(v.checked)b.map((w,u)=>{if((d[k]<0||d[u]<0)&&w!=v)w.checked=!1})
+_[j]=d.filter((x,h)=>b[h].checked)
+N.disabled=!_[j].length})
+N.disabled=!a.length
+return}
+let l=''
+if(p){let z=['Yes','Mostly yes','Mostly no','No']
+if(j>12)z.splice(2,0,'Neutral')
+d=[...z.keys()]
+g=k=>z[k]}else{let y,o
+;[y,d,o]=t?U[j-30]:E[j-40]
+g=t?k=>'<svg viewBox="-25 -25 50 50"><path stroke="#171715" stroke-width="2" d="M-21 0H21" transform="rotate('+(12*k+o)+')"/></svg>':k=>X(y,k<2?o[k]:k+1)
+l='<small>Sample shown for '+n+' seconds.</small>'
+if(aa){A.className='demo'
+o=0
+let ss=k=>X('0120245430210150022244',k)
+A.innerHTML='<div>'+(t?g(12):ss(0))+'</div>'+
+(t?[2,12,8]:[1,3,2,4]).map(v=>'<b>'+(t?g(v):ss(v))+((t?v==12:v<3)?'✓':'')+'</b>').join('')+
+'<p>'+(t?'The middle line has the same tilt as the top one.':'The first and third shapes are rotated copies of the top one.')+'</p><small>Each sample disappears after '+n+' seconds. You can still answer.</small>'
+N.onclick=()=>u(j,1)
+N.disabled=!1
+N.textContent='Start'
+return}
+l+='<div id=B>'+(t?g(y):X(y,o[2]))+'</div>'}
+A.innerHTML=l+d.map((k,x)=>'<button'+(p?'':' aria-label="'+(t?'Line ':'Shape ')+(x+1)+'"')+'>'+g(k)+'</button>').join('')
+if(!p)T=setTimeout(()=>B.innerHTML='<small>You can still answer.</small>',n*1e3)
+let b=J('button')
+let W=()=>{b.map((v,k)=>v.ariaPressed=a.includes(d[k]))
+N.disabled=a.length!=1+r
+N.textContent=r&&a.length==1?'Pick one more':j==49?'See result':'Next'}
+b.map((v,k)=>v.onclick=e=>{let x=d[k]
+if(p){if(e.detail<2&&i==j){_[j]=[x];u(++i)}}else{if(a.includes(x))a.splice(a.indexOf(x),1)
+else{if(a.length>+r)a.shift()
+a.push(x)}
+W()}})
+W()}
+T=0
+V=u=>{let p='#fffef9',b='#171715',m=Math.PI,h=m*4/9,g=x=>(x-50)*h/50,T='px Times New Roman,serif',r='#aa211b'
+with(P.getContext('2d')){let F=(...a)=>fillRect(...a),G=(...a)=>fillText(...a)
+setTransform(2,0,0,2,0,0)
+fillStyle=p
+F(0,0,600,884)
+fillStyle=b
+textAlign='center'
+font='bold 47'+T
+G(document.title,300,65,555)
+F(40,85,520,1.5)
+F(40,89,520,1.5)
+I.alt=''
+for(let[x,v,n]of[[145,100-f,'malebrained'],[455,f,'fembrained']]){font='bold 54'+T
+I.alt+=v+'% '+n+(x<300?' ':'')
+G(v+'%',x,391)
+font='italic 31'+T
+G(n,x,428,256)}
+save()
+translate(300,324)
+strokeStyle=b
+for(let[d,w]of[[208,3.2],[202,1.4]]){beginPath()
+arc(0,0,d,-m/2-h,-m/2+h)
+lineWidth=w
+stroke()}
+for(let i=0;i<=100;i+=2){save()
+rotate(g(i))
+let w=i%10?1.7:3.4
+F(-w/2,-202,w,i==50?35:i%10?13:26)
+restore()}
+rotate(g(f))
+let a=new Path2D('M0-199 -5.3 12H5.3Z')
+strokeStyle=p
+lineWidth=2.4
+lineJoin='round'
+stroke(a)
+fillStyle=r
+fill(a)
+for(let d of[15,10,7]){fillStyle=d==10?p:b
+beginPath()
+arc(0,0,d,0,2*m)
+fill()}
+restore()
+font='29'+T
+u.map((v,i)=>{let y=503+66*i,n=Math.round(50+50*v),t=['Personality','Vocabulary','Interests','Ethics','Politics','Spatial ability'][i]
+I.alt+=', '+t+' '+(100-n)+'/'+n
+fillStyle=b
+G(t,300,y-16)
+G(100-n+'%',73,y-16)
+G(n+'%',527,y-16)
+F(50,y,500,2)
+for(let x=50;x<551;x+=25)F(x-1,y,2,x==300?12:6)
+fillStyle=r
+F(297+250*v,y-7,6,21)})}
+I.src=S.href=P.toDataURL()}
+new Response(new Blob([Uint8Array.from(atob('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'),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate'))).json().then(t=>[q,ww,bb,zz,ee,pq,pg,L,document.body.innerHTML]=t)</script>
